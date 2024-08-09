@@ -1,6 +1,13 @@
 # Overview
 
-The purpose of the ISET3d software is to enable users to edit PBRT scenes and to control the execution of the docker container that renders PBRT scenes. This is a brief overview of the system.
+ISET3d software enables users to 
+
+  * create and edit PBRT scenes, and 
+  * control the execution of a docker container that renders PBRT scenes. 
+
+ISET3d is designed to work smoothly with ISETCam and ISETBio.
+
+This is a brief overview of the system.
 
 When using PBRT within the ISET framework, we assemble scenes within a directory.  Suppose we call the directory sceneD.  Within the directory we have a set of PBRT files that define the scene.  One might be scene.pbrt, and two others would be scene_geometry.pbrt and scene_materials.pbrt.  The geometry and materials files are referenced by a command that includes them in the scene.pbrt file when PBRT executes.
 
