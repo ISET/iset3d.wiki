@@ -16,3 +16,14 @@ In summary, the ISET3d software
  * enables the user to set the rendering parameters used by PBRT. 
  * manages whether the rendering will be done remotely (e.g., 'orange') or perhaps locally on the user's own computer.
 
+# Remote rendering model
+
+Brief here.  Then click to a separate page
+[Remote rendering](Remote rendering)
+
+# Local Rendering model
+
+Brief here.  Then click to a separate page
+[Local rendering](Local rendering)
+
+
