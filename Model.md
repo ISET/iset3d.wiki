@@ -2,7 +2,7 @@
 
 ISET3d software enables users to 
 
-  * create and edit PBRT data to render spectral scenes, and 
+  * create and edit PBRT data to render spectral scenes. 
   * control the parameters and execution of a docker container that renders scenes using PBRT. 
   * to integrate these renderings with ISETCam and ISETBio.
 
