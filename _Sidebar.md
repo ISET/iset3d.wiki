@@ -1,5 +1,5 @@
 * [Introduction](Home)
 * [Installation](Installation)
 * [Compute/Data Model](Model)
-** [Remote](Remote_rendering)
-** [Local](Local_rendering)
+  * [Remote](Remote_rendering)
+  * [Local](Local_rendering)
