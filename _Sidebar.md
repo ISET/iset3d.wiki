@@ -1,3 +1,3 @@
-* Introduction
-* Installation
-* Compute/Data Model
+* [Introduction](Home)
+* [Installation](Installation)
+* [Compute/Data Model](Model)
