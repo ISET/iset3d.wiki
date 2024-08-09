@@ -1,6 +1,8 @@
 # ISET3d-tiny
 
-This repository is the next generation of ISET3d.  It is intended to be much smaller and simpler.  We designed ISET3d incrementally over the years, and it grew to include a great deal of data and functions that were deprecated but not properly deleted.  This repository, which will probably be renamed ISET3d-V2 in the future, uses what we learned with ISET3d to create a simpler and more efficient architecture.  We hope.
+This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different model for storing and managing assets.  We plan to renam this ISET3d-V2 in the future and use it in place of ISET3d. 
+
+There are several reasons for the new version.  First, we have been increasingly using remote rendering and data management. When we originally designed ISET3d, prior to the GPU implementation, most work was done on local machines.  Second, ISET3d grew incrementally over the years through this evolving hardware infrascture.  As it grew, we added data and functions to the repository.  We now think that most data should be stored remotely but made accessible through a data management system.  We also think that many functions that are no longer needed should be deprecated.  
 
 # Overview
 
