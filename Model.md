@@ -20,7 +20,6 @@ Once we are satisfied with the parameter, we write PBRT files and collect up the
 thisR = piRecipeCreate('mySceneName');
 ... edits in here ...
 piWrite(thisR);
-
 ```
 
 The scene directory includes subdirectories that contain the data files needed to render the image.  The data includes the assets, textures, materials, skymaps, spds (spectral power distributions), and lenses. The files in these subdirectories are referenced within the *.pbrt files.  
