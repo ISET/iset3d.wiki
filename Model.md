@@ -22,15 +22,17 @@ thisR = piRecipeCreate('mySceneName');
 piWrite(thisR);
 ```
 
-The scene directory includes subdirectories that contain the data files needed to render the image.  The data includes the assets, textures, materials, skymaps, spds (spectral power distributions), and lenses. The files in these subdirectories are referenced within the *.pbrt files.  
+In addition to the main scene directory, piWrite() creates specific subdirectories as needed to contain the data files. The data files include assets (objects), textures, materials, skymaps, spds (spectral power distributions), and lenses. The files in these subdirectories are also referenced within the *.pbrt files.  
 
 Finally, there is a subdirectory called 'renderings' which will contain an EXR file that is the output of the PBRT execution.
 
-# Remote rendering model
+These files can be stored and the PBRT rendering can take place in two different ways:  using remote resources or local resources.
+
+## Remote rendering model
 
 Although Matlab and ISET3d runs on a person's local computer, we often use data and compute hardware (GPUs) on remote machines within the network. These pages on [remote rendering](Remote_rendering) describe the concepts and functions for remote rendering.  There are also example scripts.
 
-# Local Rendering model
+## Local Rendering model
 
 It is also possible to do the rendering on a person's local computer, without any remote resources.  These pages on [local rendering](Local_rendering) describe how to run using only local data and local hardware.
 
