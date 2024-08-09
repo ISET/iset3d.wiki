@@ -19,11 +19,11 @@ In summary, the ISET3d software
 # Remote rendering model
 
 Brief here.  Then click to a separate page
-[Remote rendering](Remote rendering)
+[Remote rendering](Remote_rendering)
 
 # Local Rendering model
 
 Brief here.  Then click to a separate page
-[Local rendering](Local rendering)
+[Local rendering](Local_rendering)
 
 
