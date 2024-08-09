@@ -10,7 +10,7 @@ ISET3d software enables users to
 
 Some ISET3d principles are the same, no matter whether you are rendering on a remote machine or a local machine. 
 
-We assemble the data necessary to render a scene within a directory. When organized by ISET3d, the directory has three PBRT files.  One is called **scene.pbrt**, and two others would be **scene_geometry.pbrt** and **scene_materials.pbrt**.  The **scene.pbrt** file includes the geometry and materials files when PBRT executes.  These files which contain the rendering instructions used by PBRT. They are written out using the information in a ISET3d Matlab class called 'recipe'.  For a specific recipe, thisR, we use the command piWrite(thisR, varargin).
+We assemble the data necessary to render a scene within a directory, identified by its **scenename**, such as **ChessSet**. When organized by ISET3d, the directory has three PBRT files.  One is called **scenename.pbrt**, and two others would be **scenename.pbrt** and **scenename.pbrt**.  The **scenename.pbrt** file includes the geometry and materials files when PBRT executes.  These files which contain the rendering instructions used by PBRT. They are written out using the information in a ISET3d Matlab class called 'recipe'.  For a specific recipe, thisR, we use the command piWrite(thisR, varargin).
 
 The scene directory includes subdirectories that contain the data files needed to render the image.  The data includes the assets, textures, materials, skymaps, spds (spectral power distributions), and lenses. The files in these subdirectories are referenced within the *.pbrt files.  
 
