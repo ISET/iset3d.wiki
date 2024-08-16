@@ -31,7 +31,8 @@ ISET3d-tiny can make use of PBRT-v4's GPU support under certain conditions:
 # Optional 
 
 ### ISETLens
-The [ISETLens](https://github.com/ISET/isetlens/wiki) toolbox is used from time-to-time in ISET3d to visualize and edit lenses. The toolbox is not used often or required for most things. But it is often useful for understanding.
+
+The [ISETLens](https://github.com/ISET/isetlens/wiki) toolbox is used from time-to-time in ISET3d to visualize and edit lenses. The toolbox is not used often or required for most things. But it can be helpful for understanding.
 
 ### Lightfield Toolbox
 
