@@ -29,6 +29,8 @@ ISET3d-tiny can make use of PBRT-v4's GPU support under certain conditions:
 
 # Optional 
 
+We have many repositories in the ISET organization that rely on ISETCam and ISET3d.  One particular repository, mainly for teaching and thinking is ISETLens.  Another fun tool we use for certain teaching projects is Don Dansereau's lightfield toolbox.
+
 ### ISETLens
 
 The [ISETLens](https://github.com/ISET/isetlens/wiki) toolbox is used from time-to-time in ISET3d to visualize and edit lenses. The toolbox is not used often or required for most things. But it can be helpful for understanding.
