@@ -6,9 +6,9 @@ ISET3D-tiny is currently under test.
 
 To run ISET3d-tiny locally the user needs  
 
-1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
-2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
-3. A PBRT Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
+1. 1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
+1. 2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
+1. 3. A PBRT Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
 
                  `docker pull camerasimulation/pbrt-v4-cpu`
 
