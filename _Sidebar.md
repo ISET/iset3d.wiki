@@ -3,3 +3,4 @@
 * [Compute/Data Model](Model)
   * [Remote](Remote-rendering)
   * [Local](Local-rendering)
+* [SDR Scenes](SDR-Scenes)
