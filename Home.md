@@ -27,10 +27,11 @@ We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's M
 **NOTE** We are working actively on the 'dev' branch. If you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
 
 ## Workflow
+Computer graphics software requires a description of the scene, including the objects, lights, materials, and textures. There is an effort to create a universal scene description ([USD](https://openusd.org/release/index.html)) format that can be shared by many software developers.  This is an excellent idea.  Alas, PBRT and other open-source rendering tools that we had available for our work do not yet use USD.  Thus, ISET3d developed an equivalent idea that we called a rendering 'recipe'.  This recipe includes all the information that PBRT needs to render a scene.  
 
-The typical workflow is to edit a recipe, and then invoke a series of functions - write, render, show. We invoked the series of functions so often that we now commonly use the function **piWRS(recipe)** to call the series of functions.
+In ISET3d, the typical workflow is to create and edit a recipe. We then invoke a series of functions - write, render, show.  
 
-The **ISET3d** function **piRead** reads a PBRT scene file, and parses the contents into a Matlab class we call a **recipe**.  The user can adjust the recipe properties using **recipe.set()** to specify how the scene will be rendered. This includes specifying the spatial resolution, number of rays per pixel, the multi-element optics, material properties, and the positions of objects. 
+There are several ways to create a recipe. The most common is to use the **ISET3d** function **piRead** reads a PBRT scene file, and parses the contents into a Matlab class we call a **recipe**.  The user edits the recipe using **recipe.set()** to specify how the scene will be rendered. This includes specifying the spatial resolution, number of rays per pixel, the multi-element optics, material properties, and the positions of objects. 
 
 When the user is finished editing the recipe, we use **piWrite** to create an updated version of the PBRT files.  By default, these are written out into the iset3d/local folder. 
 
