@@ -1,6 +1,6 @@
 ### Operating systems
 
-ISET3D-tiny is currently under test.
+We have run it on Macs and Linux mostly.  Some folks have used Windows, but with some trouble.  I think they use the Windows Subsystem for Linux (WSL).
 
 ### Required
 
