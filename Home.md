@@ -49,7 +49,7 @@ ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray t
 
 ## Function naming Convention
 
-We use the prefix pi<X> for functions in this repository. The two letters refer to **P**BRT and **I**SET. (The original name of this repository was pbrt2iset). This prefix acts as an informal version of a namespace.
+We use the prefix **pi**<X> for functions in this repository. The two letters refer to **P**BRT and **I**SET. (The original name of this repository was pbrt2iset). This prefix acts as an informal version of a namespace.
 
 
 
