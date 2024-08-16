@@ -6,21 +6,23 @@ At the moment, the implementation is incomplete. As it becomes more functional, 
 
 # Why
 
-There are several reasons for the new version.  When we originally designed ISET3 most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management, largely because we do not have Nvidia GPUs on all of our local machines.  With this distributed computational environment, we needed new ways to control computation.  
+There are two main reasons for the new version.  When we originally designed ISET3d most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management.  This is because we do not have Nvidia GPUs on our local machines, but we do on our shared servers. With this distributed environment, we needed new ways to control rendering computations.
 
-Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was very hard to layer this environment on the older environment, and in particular to do so in a way that other labs could easily copy and use. 
+Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was hard to layer the distributed data environment on the older environment, and in particular to do so in a way that other labs could easily copy and use.
 
-The goal of the re-write is to make the software reflect the new reality and to make it simpler to share our work with other people.
+The goal of the re-write is to make the software reflect the new distributed compute and data environment, and to make ISET3d simpler to share.
+
+# What ISET3d does
 
 <p align="center">
 <img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
 </p>
 
-ISET3d uses computer graphics path tracing to render physically-realistic complex scenes -- with labels -- that accurately represent natural scene properties (illumination, surface reflectance, multiple bounces).  ISET3d is integrated with [ISETCam](https://github.com/isetcam/isetcam/wiki) and [ISETBio](https://github.com/isetbio/isetbio/wiki). 
+ISET3d manages computer graphics software to render physics-based complex scenes. The outputs are intended to accurately represent natural scene properties (illumination, surface reflectance, multiple bounces).  ISET3d is integrated with [ISETCam](https://github.com/isetcam/isetcam/wiki) and [ISETBio](https://github.com/isetbio/isetbio/wiki). 
 
-A goal of the ISET software collection is to produce code that makes the ideas clear. Computational efficiency is valuable, but a secondary concern. Please let us know if you have a clearer way to implement an idea, or please propose a clarifying comment in the code or wiki. 
+A priority of the whole ISET software collection is to produce code that makes the ideas clear. Computational efficiency is valuable, but a secondary concern. Please let us know if you have a clearer way to implement an idea, or please propose a clarifying comment in the code or wiki. 
 
-We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's Matlab path. Projects will be in a separate directory or GitHub repository. 
+We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's Matlab path. Projects for specific papers will be in a separate directory or GitHub repository. 
 
 **NOTE** We are working actively on the 'dev' branch. If you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
 
