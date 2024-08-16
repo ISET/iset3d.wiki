@@ -18,6 +18,8 @@ We use ISET3d with ISETCam (for engineers working with cameras) or ISETBio (for 
 
 ISETCam can be downloaded using: `git clone http://github.com/ISET/isetcam.git`
 
+The human vision library, ISETBio, now runs on top of ISETCam. You can have ISETBio, ISETCam and ISET3d all on your path.
+
 ### Remote rendering
 
 ISET3d-tiny can make use of PBRT-v4's GPU support under certain conditions:
