@@ -6,13 +6,9 @@ ISET3D-tiny is currently under test.
 
 To run ISET3d-tiny locally the user needs  
 
-1. A
-2. B
-3. C
-
-MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
-Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
-A PBRT Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
+1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
+2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
+3. A PBRT Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
 
                  `docker pull camerasimulation/pbrt-v4-cpu`
 
@@ -29,7 +25,6 @@ The human vision library, ISETBio, now runs on top of ISETCam. You can have ISET
 ISET3d-tiny can make use of PBRT-v4's GPU support under certain conditions:
 
 1. Our Docker containers only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
-
 2. You'll need to [have an ISET3d-tiny Docker image for your configuration](Docker-GPU)
 
 # Optional 
