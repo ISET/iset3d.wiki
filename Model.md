@@ -1,12 +1,14 @@
 # Overview
 
-ISET3d software enables users to produce spectral scenes that can be used with ISETCam and ISETBio. 
+ISET3d software renders three-dimensional spectral scenes.  These scenes are used with ISETCam and ISETBio.  The work flow is to
 
-  * create and edit PBRT data
-  * control the parameters and execution of a docker container that renders scenes using PBRT. 
-  * integrate these renderings with ISETCam and ISETBio.
+  * create and edit a recipe that describes all the elements of the scene 
+  * write out the recipe and invoke a docker container that uses PBRT to render the scene
+  * read the rendered data into an ISETCam scene or optical image (if the recipe has a lens). 
 
-# PBRT scenes
+# Recipes 
+
+piRead; piRecipeDefault;  piRecipeCreate;
 
 Some ISET3d principles are the same, no matter whether you are rendering on a remote machine or a local machine. 
 
