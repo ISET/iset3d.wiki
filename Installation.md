@@ -12,15 +12,11 @@ To run ISET3d-tiny locally the user needs
 
                  `docker pull camerasimulation/pbrt-v4-cpu`
 
-#### ISETCam or ISETBio
+#### ISETCam
 
 We use ISET3d with ISETCam (for engineers working with cameras) or ISETBio (for scientists and engineers working with human vision).
 
 ISETCam can be downloaded using: `git clone http://github.com/ISET/isetcam.git`
-
-ISETBio can be downloaded using: `git clone https://github.com/isetbio/isetbio.git`
-
-**NOTE:** ISET3d will not run when both ISETCam and ISETBio are on your path. You can determine which is on your path using the ISET3d routine _piCamBio_, which returns true for ISETCam and false for ISETBio.
 
 ### Remote rendering
 
