@@ -2,15 +2,15 @@
 
 This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
 
-At the moment, the implementation is incomplete. As it becomes more functional, we will rename the repository ISET3d-V2 and use it in place of ISET3d. 
+At the moment, the implementation is incomplete. As it becomes more functional, we will rename the repository and use it in place of ISET3d. 
 
 # Why
 
-There are two main reasons for the new version.  When we originally designed ISET3d most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management.  This is because we do not have Nvidia GPUs on our local machines, but we do on our shared servers. With this distributed environment, we needed new ways to control rendering computations.
+* When we originally designed ISET3d most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management.  This is because we do not have Nvidia GPUs on our local machines, but we do have them on our shared servers. With this distributed environment, we needed new ways to control rendering computations.
 
-Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was hard to layer the distributed data environment on the older environment, and in particular to do so in a way that other labs could easily copy and use.
+* Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was hard to layer the distributed data environment on the older environment, and in particular to do so in a way that other labs could easily copy and use.
 
-The goal of the re-write is to make the software reflect the new distributed compute and data environment, and to make ISET3d simpler to share.
+* We hope this re-write will make the software and data simpler to share.
 
 # What ISET3d does
 
