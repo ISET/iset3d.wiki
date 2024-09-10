@@ -45,7 +45,7 @@ When the recipe specifies pinhole optics, piRender returns the spectral radiance
 
 ## PBRT integration
 
-ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications to PBRT are encapsulated in a **Docker image** that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).  See the tab at the right for more instructions on how to run the system on a CPU or GPU.
+ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications to PBRT are encapsulated in a **Docker image** that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).  We will add instructions on how to run the system on a CPU or GPU here, but for now please consult [the ISET3d wiki](https://github.com/iset/iset3d/wiki).
 
 ## Function naming Convention
 
