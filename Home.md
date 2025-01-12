@@ -2,7 +2,7 @@
 
 This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
 
-At the moment, the implementation is incomplete. As it becomes more functional, we will rename the repository and use it in place of ISET3d. 
+** January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional. **
 
 # Why
 
