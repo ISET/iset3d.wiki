@@ -2,7 +2,8 @@
 
 This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
 
-** January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional. **
+* January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional.
+* The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
 
 # Why
 
@@ -44,6 +45,8 @@ ISET3d works with both ISETCam and ISETBio.  Specifically, this means that it ma
 When the recipe specifies pinhole optics, piRender returns the spectral radiance of a scene. If the recipe specifies a lens, the pRender output is the spectral irradiance at the surface of the sensor (aka film or retina). The radiance and irradiance formats are those used by ISETBio and ISETCam (scene and optical image). 
 
 ## PBRT integration
+
+* The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
 
 ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications to PBRT are encapsulated in a **Docker image** that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).  We will add instructions on how to run the system on a CPU or GPU here, but for now please consult [the Remote Rendering section of the ISET3d wiki](https://github.com/iset/iset3d/wiki).
 
