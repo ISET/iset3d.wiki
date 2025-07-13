@@ -8,9 +8,13 @@ To run ISET3d-tiny locally the user needs
 
 1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
 2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
-3. A PBRT Docker image. It should be pulled automatically when needed, but just in case you can get also get it manually using:
+3. A PBRT Docker image. It should be pulled automatically when needed. You can get also get it manually using commands such as:
 
-                 `docker pull camerasimulation/pbrt-v4-cpu`
+                 `docker pull vistalab/pbrt-v4-cpu` 
+                 `docker pull vistalab/pbrt-v4-gpu` 
+
+or any of the other pbrt-v4 images located in the [vistlab organization on dockerhub](https://hub.docker.com/orgs/vistalab/repositories).
+
 
 #### ISETCam
 
