@@ -8,7 +8,7 @@ ISET3d manages computer graphics software to render physics-based complex scenes
 
 A priority of the whole ISET software collection is to produce code that makes the ideas clear. Computational efficiency is valuable, but a secondary concern. Please let us know if you have a clearer way to implement an idea, or please propose a clarifying comment in the code or wiki. 
 
-We expect **ISET3d** and **ISETCam** will be toolboxes (libraries) on a user's Matlab path. Projects for specific papers will be in a separate directory or GitHub repository. 
+**ISET3d** and **ISETCam** are toolboxes (libraries) on a user's Matlab path. Projects for specific papers will be in a separate directory or GitHub repository. A particularly elaborate additional toolbox is **ISETBio**, which models the initial encoding by the human eye.
 
 **NOTE** We are working actively on the 'dev' branch. If you have an issue getting something to run using the master branch, it is worth doing a checkout of the dev branch to try it.
 
