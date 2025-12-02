@@ -1,11 +1,3 @@
-# ISET3d
-
-This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
-
-* December 2, 2025:  We replaced ISET3d with this repository.  We called the old ISET3d ISET3d-v4-deprecated.  If you need it.
-* January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional.
-* The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
-
 # What ISET3d does
 
 <p align="center">
@@ -47,6 +39,14 @@ ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray t
 
 We use the prefix **pi**<X> for functions in this repository. The two letters refer to **P**BRT and **I**SET. (The original name of this repository was pbrt2iset). This prefix acts as an informal version of a namespace.
 
+
+# ISET3d
+
+This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
+
+* December 2, 2025:  We replaced ISET3d with this repository.  We called the old ISET3d ISET3d-v4-deprecated.  If you need it.
+* January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional.
+* The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
 
 # Why
 
