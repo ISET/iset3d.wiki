@@ -1,17 +1,10 @@
-# ISET3d-tiny
+# ISET3d
 
 This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
 
+* December 2, 2025:  We replaced ISET3d with this repository.  We called the old ISET3d ISET3d-v4-deprecated.  If you need it.
 * January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional.
 * The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
-
-# Why
-
-* When we originally designed ISET3d most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management.  This is because we do not have Nvidia GPUs on our local machines, but we do have them on our shared servers. With this distributed environment, we needed new ways to control rendering computations.
-
-* Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was hard to layer the distributed data environment on the older environment, and in particular to do so in a way that other labs could easily copy and use.
-
-* We hope this re-write will make the software and data simpler to share.
 
 # What ISET3d does
 
@@ -55,6 +48,13 @@ ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray t
 We use the prefix **pi**<X> for functions in this repository. The two letters refer to **P**BRT and **I**SET. (The original name of this repository was pbrt2iset). This prefix acts as an informal version of a namespace.
 
 
+# Why
+
+* When we originally designed ISET3d most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management.  This is because we do not have Nvidia GPUs on our local machines, but we do have them on our shared servers. With this distributed environment, we needed new ways to control rendering computations.
+
+* Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was hard to layer the distributed data environment on the older environment, and in particular to do so in a way that other labs could easily copy and use.
+
+* We hope this re-write will make the software and data simpler to share.
 
 
 
