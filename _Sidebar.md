@@ -2,5 +2,6 @@
 * [Installation](Installation)
 * [Compute/Data Model](Model)
   * [Remote](Remote-rendering)
+  * [Remote Stanford](Remote-Stanford)
   * [Local](Local-rendering)
 * [SDR Scenes](SDR-Scenes)
