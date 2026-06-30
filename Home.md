@@ -42,8 +42,9 @@ We use the prefix **pi**<X> for functions in this repository. The two letters re
 
 # ISET3d
 
-This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  This version is smaller, simpler, and uses a different, distributed, model for storing and managing assets.  
+This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  It was built from the smaller, simpler, version of ISET3d-tiny, which displaced the older ISET3d. This version uses a different, distributed, model for storing and managing assets.  Most of the calls are the same, however.
 
+* January 20, 2026:  (Approximately).  We replaced ISET3d with ISET3d-tiny.
 * December 2, 2025:  We replaced ISET3d with this repository.  We called the old ISET3d ISET3d-v4-deprecated.  If you need it.
 * January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional.
 * The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
