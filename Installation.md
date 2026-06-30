@@ -4,7 +4,7 @@ We have run it on Macs and Linux extensively.  Some folks have used Windows, but
 
 ### Required
 
-To run ISET3d-tiny locally the user needs  
+To run ISET3d locally the user needs  
 
 1. MATLAB, along with the image processing, signal processing, and parallel computing toolboxes.
 2. Docker (typically pre-installed on Mac & Linux, but needs to be downloaded on Windows).
@@ -26,10 +26,10 @@ The human vision library, ISETBio, now runs on top of ISETCam. You can have ISET
 
 ### Remote rendering
 
-ISET3d-tiny can make use of PBRT-v4's GPU support under certain conditions:
+ISET3d can make use of PBRT-v4's GPU support under certain conditions:
 
 1. Our Docker containers only support Nvidia GPUs with Compute Capability 6.0 or higher (local or remote)
-2. You'll need to [have an ISET3d-tiny Docker image for your configuration](Docker-GPU)
+2. You'll need to [have an ISET3d Docker image for your configuration](Docker-GPU)
 
 # Optional 
 
