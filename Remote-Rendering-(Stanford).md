@@ -1,4 +1,4 @@
-This page explains how to configure ISET3d (V4) for remote execution. The reason for remote execution is to provide access to faster hardware (e.g., Nvidia GPUs) on the remote machine. We refer to the user's machine as **Local** and the remote machine as **Remote**. 
+NEEDS A MASSIVE REWRITE
 
 ## Overview
 
