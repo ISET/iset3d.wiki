@@ -1,4 +1,4 @@
-NEEDS A MASSIVE REWRITE
+NEEDS A MASSIVE REWRITE - The ssh-keygen part is still good.
 
 ## Overview
 
