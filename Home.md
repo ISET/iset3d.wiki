@@ -1,8 +1,10 @@
 # What ISET3d does
 
 <p align="center">
-<img src="https://github.com/isetcam/iset3d/wiki/images/drivingScene.png" width="500" height="281">
+<img src="images/drivingScene.png" width="500" height="281">
 </p>
+
+**New to ISET3d? Start with [Getting Started](Getting-Started).**
 
 ISET3d manages computer graphics software to render physics-based complex scenes. The outputs are intended to accurately represent natural scene properties (illumination, surface reflectance, multiple bounces).  ISET3d is integrated with [ISETCam](https://github.com/isetcam/isetcam/wiki) and [ISETBio](https://github.com/isetbio/isetbio/wiki). 
 
@@ -33,29 +35,29 @@ When the recipe specifies pinhole optics, piRender returns the spectral radiance
 
 * The PBRT V4 code that we forked and modified from the MMP repository is in [a GitHub repository here](https://github.com/ISET/pbrt-v4)
 
-ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications to PBRT are encapsulated in a **Docker image** that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere).  We will add instructions on how to run the system on a CPU or GPU here, but for now please consult [the Remote Rendering section of the ISET3d wiki](https://github.com/iset/iset3d/wiki).
+ISET3d ray traces using code based on Matt Pharr's PBRT V4 (Physical based ray tracing). Our modifications to PBRT are encapsulated in a **Docker image** that can be launched as a container. The Docker image can run on some modern GPUs.  To do so requires an image generated for a specific Nvidia GPU architecture (e.g. Pascal, Turing, Volta, or Ampere). For local CPU or GPU setup see [Getting Started](Getting-Started); for Stanford's shared GPU servers see [Remote rendering](Remote-rendering).
 
 ## Function naming Convention
 
 We use the prefix **pi**<X> for functions in this repository. The two letters refer to **P**BRT and **I**SET. (The original name of this repository was pbrt2iset). This prefix acts as an informal version of a namespace.
 
 
-# ISET3d
+## History
 
-This repository is the next generation of [ISET3d](https://github.com/ISET/iset3d/wiki).  It was built from the smaller, simpler, version of ISET3d-tiny, which displaced the older ISET3d. This version uses a different, distributed, model for storing and managing assets.  Most of the calls are the same, however.
+This repository is the current generation of ISET3d. It replaced the
+prior repository in December 2025, itself an interim rewrite called
+ISET3d-tiny; the earlier repository is archived, unchanged, as
+[ISET3d-v4-deprecated](https://github.com/ISET/iset3d-v4-deprecated/wiki).
+This version uses a different, distributed model for storing and
+managing assets, but most of the calls are the same as before.
 
-* January 20, 2026:  (Approximately).  We replaced ISET3d with ISET3d-tiny.
-* December 2, 2025:  We replaced ISET3d with this repository.  We called the old ISET3d ISET3d-v4-deprecated.  If you need it.
-* January 10, 2025:  We are nearly ready to replace ISET3d with this repository.  It appears to be fully functional.
-* The PBRT V4 code that we modified from the MMP repository is in [scienstanford/pbrt-v4 on GitHub](https://github.com/scienstanford/pbrt-v4)
-
-# Why
-
-* When we originally designed ISET3d most work was done on local machines. With PBRT's GPU implementation, we have been increasingly using remote rendering and data management.  This is because we do not have Nvidia GPUs on our local machines, but we do have them on our shared servers. With this distributed environment, we needed new ways to control rendering computations.
-
-* Further, the size of our data (assets, textures, materials) has grown.  We have come to think most data should be stored remotely but made accessible through a data management system. It was hard to layer the distributed data environment on the older environment, and in particular to do so in a way that other labs could easily copy and use.
-
-* We hope this re-write will make the software and data simpler to share.
-
-
+When ISET3d was first designed, most work ran on local machines. As
+PBRT's GPU support matured, we moved increasingly toward remote
+rendering, since Nvidia GPUs are more often available on shared servers
+than on individual desktops. At the same time, the size of our data
+(assets, textures, materials) grew to the point where we think it
+should live in a remotely-accessible data management system rather than
+be copied to every user's machine. This rewrite is intended to make
+that distributed environment easier for other labs to adopt, and to
+make the software and data simpler to share.
 
