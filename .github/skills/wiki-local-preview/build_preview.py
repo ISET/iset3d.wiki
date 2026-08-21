@@ -35,7 +35,8 @@ WIKI_DIR = Path(__file__).resolve().parents[3]
 OUT_DIR = Path(tempfile.gettempdir()) / f"{WIKI_DIR.name}-preview"
 
 # Present in the repo but not real wiki content pages.
-EXCLUDE = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", "_Sidebar.md", "_Footer.md"}
+EXCLUDE = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", "_Sidebar.md", "_Footer.md",
+           "TODO-WIKI.md"}
 
 CSS = """
 body { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem 4rem;
