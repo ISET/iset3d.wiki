@@ -15,15 +15,15 @@ Run these five first. They introduce the recipe object, basic rendering, and
 the controls you'll reuse everywhere else, and are intentionally small — low
 resolution, few rays per pixel — so each one runs quickly.
 
-1. [t_piIntro_chess.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_chess.m)
+1. [t_piIntro_chess.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_chess.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_chess.m))
    — render the chess set, set basic render quality, inspect depth.
-2. [t_piIntro_camera.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_camera.m)
+2. [t_piIntro_camera.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_camera.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_camera.m))
    — the default perspective camera, field of view, film resolution.
-3. [t_piIntro_illumination.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_illumination.m)
+3. [t_piIntro_illumination.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_illumination.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_illumination.m))
    — replace the default lighting and inspect illuminant spectra.
-4. [t_piIntro_material.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_material.m)
+4. [t_piIntro_material.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_material.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_material.m))
    — create a material, assign it to an object, check luminance.
-5. [t_piIntro_texture.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_texture.m)
+5. [t_piIntro_texture.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_texture.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_texture.m))
    — add a material preset with a texture and render the result.
 
 For the concepts behind what these scripts are doing, see
@@ -48,8 +48,9 @@ Once the opening path works, pick a topic:
 
 ## A Note On Links
 
-These pages link straight to each tutorial's `.m` source on GitHub, which
-renders as ordinary syntax-highlighted code. ISET3D can also publish a
-tutorial as a self-contained HTML page with embedded figures (`iePublish` —
-see the `publishing-tutorials-examples` skill), but none are published in
-the repository yet, so that upgrade is left for later.
+Where a tutorial has been published as a self-contained HTML page (figures
+and output embedded, via `iePublish` — see the `publishing-tutorials-examples`
+skill), the link goes to that rendered page, with a `(.m)` link alongside
+pointing at the plain source. Not every tutorial has been published yet;
+those still link straight to `.m` source on GitHub, which renders as
+ordinary syntax-highlighted code.

@@ -8,9 +8,9 @@ procedural (e.g. checkerboard) or image-map based. For the full API —
 ## Tutorials
 
 **Start here:**
-- [t_piIntro_material.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_material.m)
+- [t_piIntro_material.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_material.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_material.m))
   — create a diffuse material from a spectral reflectance and assign it.
-- [t_piIntro_texture.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_texture.m)
+- [t_piIntro_texture.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_texture.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_texture.m))
   — add a material preset with a texture and render.
 
 **Going deeper:**

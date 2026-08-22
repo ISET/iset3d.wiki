@@ -11,7 +11,7 @@ ray-tracing internals (paraxial optics, MTF, PSF), see `iset3d-lens-toolbox`.
 ## Tutorials
 
 **Start here:**
-- [t_piIntro_camera.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_camera.m)
+- [t_piIntro_camera.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_camera.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_camera.m))
   — the default perspective camera, field of view, film resolution.
 - [t_piIntro_lens.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_lens.m)
   — attach a lens model and render an optical image.

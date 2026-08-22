@@ -10,7 +10,7 @@ API (`ieWebGet`, `piSDRSceneNames`, `piDirGet`, building a synthetic target).
 ## Tutorials
 
 **Start here:**
-- [t_piIntro_chess.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_chess.m)
+- [t_piIntro_chess.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_chess.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_chess.m))
   — download and render the chess set scene via `piRecipeDefault`.
 
 **Going deeper:**

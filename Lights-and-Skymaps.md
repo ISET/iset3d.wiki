@@ -12,7 +12,7 @@ rotating, and translating lights, and setting a skymap — see the
 - [t_piIntro_light.m](https://github.com/ISET/iset3d/blob/master/tutorials/lights/t_piIntro_light.m)
   — inspect scene lights, replace them with a spot light, then an
   environment light.
-- [t_piIntro_illumination.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_illumination.m)
+- [t_piIntro_illumination.m](https://htmlpreview.github.io/?https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_illumination.html) ([.m](https://github.com/ISET/iset3d/blob/master/tutorials/introduction/t_piIntro_illumination.m))
   — replace the default lighting and inspect illuminant spectra.
 
 **Going deeper:**

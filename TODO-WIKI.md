@@ -283,14 +283,13 @@ next few days:
   YouTube tutorial series for ISET3D — worth keeping in mind as a
   separate, larger initiative beyond this wiki cleanup, and a natural
   home for this video once that series exists.
-- **No published HTML tutorials exist yet in `ISET/iset3d`** (checked all
-  22 local branches and the GitHub Pages API — none). The new Tutorials
-  section (step 7) links straight to `.m` source on GitHub instead of
-  `htmlpreview.github.io`. Publishing the chosen tutorials with
-  `iePublish` and switching those links to htmlpreview is a real, useful
-  follow-up, but is explicitly deferred — it touches the `iset3d` repo and
-  costs real Docker render time per tutorial, out of scope for this wiki
-  pass.
+- **Superseded 2026-08-22.** No published HTML tutorials existed at the
+  time step 7 was written (checked all 22 local branches and the GitHub
+  Pages API — none). That's no longer true: the user tried `iePublish` on
+  `t_piIntro_chess.m`, liked the result more than a plain `.m` link, and
+  asked for the rest of the opening path published too. See the dated
+  progress-log entry below — publishing is no longer fully deferred, just
+  not yet done for every tutorial cited in the wiki.
 - **`.mlx` tutorials are unwanted (per the user, 2026-08-22).**
   `tutorials/introduction/t_piIntro.mlx`, `tutorials/lens/t_lensFisheye.mlx`,
   and `tutorials/lens/t_lensesView.mlx` should be converted to `.m` or
@@ -435,4 +434,37 @@ Nothing below is committed yet; all changes are in the working tree.
   `test -f` check, not spot-checked). Rebuilt the local preview: 14 pages,
   no unresolved internal links.
 
-Next: step 8, `Legacy-Reference.md` archive index page.
+- **First HTML tutorials published (2026-08-22).** User asked to try
+  `iePublish` on `t_piIntro_chess.m` to see how the output compares to a
+  plain `.m` link. Published via `iePublish(fullfile(piRootPath,'tutorials',
+  'introduction','t_piIntro_chess.m'))` — required setting up a MATLAB
+  `-batch` session (ISETCam + ISET3D on path, `ieInit`), rendered remotely
+  since this machine's `ISETDocker` prefs point at `orange.stanford.edu`
+  (`remote-orange` context, GPU device). User approved the result as "more
+  helpful than just the m-file" and committed the generated
+  `tutorials/introduction/t_piIntro_chess.html` to `iset3d` themselves, then
+  asked for the rest of the opening path. Published the remaining four the
+  same way: `t_piIntro_camera.html`, `t_piIntro_illumination.html`,
+  `t_piIntro_material.html`, `t_piIntro_texture.html` (all in
+  `tutorials/introduction/`, committed to `iset3d` by the user — not by this
+  session). One operational note for next time: publishing several files in
+  one MATLAB script/loop breaks, because `ieInit`/`iePublish` clear the
+  calling workspace (including a function's own parameters) as part of
+  their reset — each publish needs its own top-level script or `-batch`
+  invocation, not a loop.
+- **Wiki pages updated to link the five published previews**, format
+  `[name.m](htmlpreview-url) ([.m](blob-url))` per the user's requested
+  `<HTML FILE LINK> (m-file link)` shape: `Tutorials.md` (all five, in the
+  opening path), plus the one matching entry in each of
+  `Camera-and-Optics.md` (`t_piIntro_camera.m`),
+  `Materials-and-Textures.md` (`t_piIntro_material.m`,
+  `t_piIntro_texture.m`), `Lights-and-Skymaps.md`
+  (`t_piIntro_illumination.m`), and `Scenes-and-Assets.md`
+  (`t_piIntro_chess.m`). Every other tutorial link on these pages is still
+  `.m`-only — publishing the rest remains a follow-up, not blanket-applied.
+- Rebuilt the local preview: still 14 pages, no unresolved internal links.
+
+Next: step 8, `Legacy-Reference.md` archive index page. Separately, whether
+to publish more tutorials to HTML (beyond the five-script opening path) is
+now an open, ongoing choice rather than a deferred one — ask before doing
+a batch of it, since each one costs a real remote GPU render.
