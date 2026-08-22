@@ -266,6 +266,47 @@ next few days:
    needs the final list of what didn't get merged.
 9. Final `_Sidebar.md` pass once the topic pages exist.
 
+## Open Issues
+
+Raised 2026-08-22, not yet scheduled into the sequencing above. Revisit
+after student feedback on the Tutorials section.
+
+- **(a) Examples.** ISET3D's `examples/` directory is distinct from
+  `tutorials/` — applied/workflow scripts vs. short teaching scripts, per
+  the `authoring-tutorials-examples` skill. No wiki page currently
+  mentions `examples/` at all; `docs/iset3d-introduction.md` links a
+  handful of them inline (e.g. `s_piMaterials.m`, `s_arealight.m`) but
+  there's no wiki-level index. Open question: does this want its own
+  "Examples" section parallel to "Tutorials" (same curated-index +
+  HTML-preview treatment), or should relevant examples just be folded
+  into the existing six topic pages as a secondary list under each
+  "Tutorials" section? Decide after seeing how the Tutorials section
+  lands with student reviewers.
+- **(b) Testing documentation.** The target information architecture
+  above lists a `Testing` page (thin wrapper linking `docs/testing.md`)
+  but it never got a sequencing step and doesn't exist yet. Should cover
+  `iset3dUnitTest` core vs. full, the area runners, the `_remote`/
+  `FullOnly` filename conventions, and `ieTestReport`, aligned with the
+  `iset3d-testing-workflow` skill — likely a short page, same shape as
+  `Local-rendering.md`/`Remote-rendering.md`. Needs a slot in the
+  sequencing list (after step 9, or folded in earlier — undecided).
+- **(c) `iePublish` documentation.** We now have a working, tested
+  pattern for publishing tutorials to self-contained HTML (see the
+  "First HTML tutorials published" progress-log entry below), including
+  a real gotcha not currently written down anywhere durable: publishing
+  more than one file in the same MATLAB script or loop breaks, because
+  `ieInit`/`iePublish` clear the calling workspace (including a
+  function's own parameters) as part of their internal reset — each
+  publish needs its own top-level script or `-batch` invocation. Two
+  things worth doing:
+  - Add that gotcha to ISET3D's `publishing-tutorials-examples` skill (it
+    documents `iePublish`/`s_publishTutorials` but not this failure mode).
+  - Track, somewhere durable, which tutorials have been published to HTML
+    vs. which are still `.m`-only, so the wiki doesn't silently drift out
+    of sync as more get published piecemeal. Currently: the five
+    `t_piIntro_*` opening-path scripts are published; every other
+    tutorial linked from the six topic pages is `.m`-only.
+
 ## Decisions
 
 - **Remote rendering pages**: merge `Remote-rendering.md` and
