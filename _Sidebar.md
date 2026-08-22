@@ -1,5 +1,5 @@
 * [Introduction](Home)
-* [Installation](Installation)
+* [Getting Started](Getting-Started)
 * [Compute/Data Model](Model)
   * [Remote](Remote-rendering)
   * [Remote Stanford](Remote-Rendering-(Stanford))
