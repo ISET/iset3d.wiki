@@ -1,6 +1,8 @@
 # iset3d.wiki update plan
 
-Status: draft for review. Nothing has been changed in `iset3d.wiki` yet.
+Status: in progress. Steps 1-7 of the sequencing below are done
+(uncommitted); see "Progress log" at the end for what changed and what's
+next.
 Scope: reorganize `Home` and add a `Getting-Started` page, then work
 through the rest of the wiki, merging in still-useful material from
 `iset3d-v4-deprecated.wiki`.
@@ -17,20 +19,21 @@ just restate a skill or doc belongs as a link, not as prose.
 
 | Page | Content | Assessment |
 | --- | --- | --- |
-| `Home.md` | What ISET3d does, workflow summary, PBRT/ISETCam integration, naming convention, brief history | Reasonable but a little history-heavy; needs a "Getting Started" link and an image-link check (see Issues below) |
-| `Installation.md` | OS notes, MATLAB/Docker/ISETCam prereqs, remote GPU note, ISETLens/Lightfield toolbox | Solid, but overlaps `docs/setting-up-iset3d.md` (which is more current and detailed). Should point to it rather than duplicate Docker steps |
-| `Model.md` | Recipe/scene-directory concepts, remote vs. local rendering model | Good conceptual page, reusable |
-| `Local-rendering.md` | 3-line stub | Needs real content — this is exactly what `docs/setting-up-iset3d.md` already covers well |
-| `Remote-rendering.md` | Short, high-level, Stanford-flavored (mux/orange/acorn) but thin | Needs a rewrite distinguishing "your own remote box" vs. "Stanford" (see `Remote-Rendering-(Stanford).md`) |
-| `Remote-Rendering-(Stanford).md` | Self-flagged `NEEDS A MASSIVE REWRITE`; uses retired `dockerWrapper`/`getpref('docker')` API | Rewrite from `docs/remote-rendering.md`, which already documents the current `ISETDocker` preference model |
-| `SDR-Scenes.md` | Citations for Pharr/Bitterli scene sets | Fine as-is, small |
-| `_Sidebar.md` | 7-line nav | Needs a `Getting Started` entry and eventually the new topic pages |
+| `Home.md` | What ISET3d does, workflow summary, PBRT/ISETCam integration, naming convention, brief history | **Done.** Getting Started link added, `drivingScene.png` now served from `images/` in this repo, history section trimmed |
+| `Getting-Started.md` | Renamed from `Installation.md` (git history preserved) and rewritten: what you need, five-minute local setup, first render (chessset), where to go next, when to move to remote, optional toolboxes | **Done.** Sourced from `docs/setting-up-iset3d.md` and `docs/iset3d-introduction.md`; no longer duplicates full Docker steps |
+| `Recipe-Workflow.md` | Renamed from `Model.md` (git history preserved) and rewritten: the recipe object, the four-step create/edit/write/render loop, where files live, editing assets/materials, scene vs. `oi`, render types | **Done.** Merged in the still-valid concepts from the deprecated `ISET3d-Workflow`/`ISET3d-editing`/`ISET3d-rendering` pages, rewritten against current API (`piAssetSearch`, `piWRS`, `piRecipeCreate`) and the `iset3d-recipe-workflow` skill |
+| `Local-rendering.md` | Was a 3-line stub | **Done.** Rewritten: how ISET3D decides local vs. remote (`ISETDocker.remoteHost`), getting scenes onto the machine, running the container locally, CPU vs. GPU platform notes |
+| `Remote-rendering.md` | Short, high-level, Stanford-flavored (mux/orange/acorn) but thin | **Done.** Merged with `Remote-Rendering-(Stanford).md`: prerequisites, SSH key setup, `ISETDocker` remote preferences, shared resources/database overview, troubleshooting, closing note on other remote hosts |
+| `Remote-Rendering-(Stanford).md` | Self-flagged `NEEDS A MASSIVE REWRITE`; uses retired `dockerWrapper`/`getpref('docker')` API | **Done.** Content merged into `Remote-rendering.md`; this page is now a one-line redirect stub |
+| `SDR-Scenes.md` | Citations for Pharr/Bitterli scene sets | **Done.** Content merged into `Scenes-and-Assets.md`; this page is now a one-line redirect stub |
+| `Tutorials.md` | Did not exist | **Done.** New landing page: the five-script opening path, links to the six topic pages |
+| `Camera-and-Optics.md`, `Assets-and-Transforms.md`, `Materials-and-Textures.md`, `Lights-and-Skymaps.md`, `Human-Eye-sceneEye.md`, `Scenes-and-Assets.md` | Did not exist | **Done.** Curated tutorial indexes (not prose essays) — see step 7 below for the mapping |
+| `_Sidebar.md` | 7-line nav | **Done for now.** `Installation` entry replaced with `Getting Started`; `Remote Stanford` sub-entry removed; new `Tutorials` entry added, nesting the six topic pages |
 
-There is no `Getting-Started` page. New users currently land on `Home`,
-then have to find `Installation`, then discover `docs/setting-up-iset3d.md`
-and `docs/iset3d-introduction.md` in the code repo on their own — those two
-docs are actually the best current onboarding material, but they live
-outside the wiki.
+`Getting-Started.md` now exists (renamed from `Installation.md`) and is the
+front door for new users, summarizing and linking to
+`docs/setting-up-iset3d.md` and `docs/iset3d-introduction.md` rather than
+duplicating them.
 
 ## Target information architecture
 
@@ -44,21 +47,26 @@ Recipe Workflow            <- new (merge Model.md + old workflow pages)
 Local Rendering            <- rewrite of the current stub
 Remote Rendering           <- rewrite from docs/remote-rendering.md; Stanford-focused,
                                with a short "another remote host" note
-Scenes and Assets          <- new (merge SDR-Scenes.md + scene-source deprecated pages)
-Camera and Optics          <- new (merge Camera*.md family)
-Assets and Transforms      <- new (merge Asset-trees/Asset-transforms/Asset-motion)
-Materials and Textures     <- new (merge Materials*.md family)
-Lights and Skymaps         <- new (rewrite Lights.md)
-Human Eye (sceneEye)       <- new (rewrite Human-eye.md)
+Tutorials                  <- new landing page, the five-script opening path
+                               plus links to the six topic pages below
+  Scenes and Assets        <- new (merge SDR-Scenes.md + scene-source deprecated pages)
+  Camera and Optics        <- new (merge Camera*.md family)
+  Assets and Transforms    <- new (merge Asset-trees/Asset-transforms/Asset-motion)
+  Materials and Textures   <- new (merge Materials*.md family)
+  Lights and Skymaps       <- new (rewrite Lights.md)
+  Human Eye (sceneEye)     <- new (rewrite Human-eye.md)
 Testing                    <- new (thin wrapper linking docs/testing.md)
 Legacy Reference           <- new archival index page
 ```
 
-Each new topic page should be short: a conceptual overview plus links to
-the matching `.github/skills/<topic>/SKILL.md` and to specific tutorials
-under `tutorials/`. The skill files already contain the accurate,
-current operational detail — the wiki page's job is orientation, not a
-second copy of the API reference.
+**Revised (2026-08-22): the six topic pages are primarily curated tutorial
+indexes, not prose essays.** Each is short: one or two sentences of
+orientation, a link to the matching `.github/skills/<topic>/SKILL.md` for
+the operational reference, then a **Tutorials** list — intro-level
+tutorial(s) called out first, then deeper ones — each linked to its `.m`
+source on GitHub. This replaced the original "conceptual overview + links"
+framing after checking the actual tutorial inventory; see the per-topic
+tutorial mapping worked out for step 7 below.
 
 ## Home page plan
 
@@ -192,13 +200,19 @@ archive entry needed since they carry no content.
 Small, reviewable steps, since you want to work through this over the
 next few days:
 
-1. **Home.md** — add Getting Started pointer, fix/verify the image link,
-   trim history section.
-2. **Getting-Started.md** — new page per the outline above.
-3. **_Sidebar.md** — add the two new entries; nothing else changes yet.
-4. **Local-rendering.md** — replace stub with real content sourced from
-   `docs/setting-up-iset3d.md`.
-5. **Remote-rendering.md** — merge with `Remote-Rendering-(Stanford).md`
+1. ~~**Home.md** — add Getting Started pointer, fix/verify the image link,
+   trim history section.~~ Done.
+2. ~~**Getting-Started.md** — new page per the outline above.~~ Done, as a
+   rename of `Installation.md` rather than a separate new page (the target
+   IA has no standalone `Installation` entry).
+3. ~~**_Sidebar.md** — add the two new entries; nothing else changes yet.~~
+   Done for `Getting Started`; the second new entry referred to in the
+   original plan text doesn't apply since `Getting-Started` replaced
+   `Installation` rather than adding alongside it. Remaining topic-page
+   entries land with step 9.
+4. ~~**Local-rendering.md** — replace stub with real content sourced from
+   `docs/setting-up-iset3d.md`.~~ Done.
+5. ~~**Remote-rendering.md** — merge with `Remote-Rendering-(Stanford).md`
    into one page (delete the `(Stanford)` page, or turn it into a
    redirect stub pointing at `Remote-rendering.md` — GitHub Wiki has no
    native redirect, so a one-line "moved to [Remote rendering]" page is
@@ -209,14 +223,45 @@ next few days:
    setup in active use; close with a short paragraph noting the same
    mechanism works against any other remote Docker host by substituting
    your own host/user/work-directory values, without spelling out a
-   second full setup path.
-6. **Recipe-Workflow.md** — new page consolidating `Model.md` plus the
+   second full setup path.~~ Done; chose the redirect-stub option for
+   `Remote-Rendering-(Stanford).md` so its edit history stays intact.
+6. ~~**Recipe-Workflow.md** — new page consolidating `Model.md` plus the
    still-valid parts of `ISET3d-Workflow.md`/`ISET3d-editing.md`/
    `ISET3d-rendering.md`, aligned with the `iset3d-recipe-workflow`
-   skill.
-7. Topic pages, one at a time: Camera and Optics → Assets and Transforms
-   → Materials and Textures → Lights and Skymaps → Human Eye → Scenes
-   and Assets.
+   skill.~~ Done, as a rename of `Model.md` (same pattern as step 2),
+   not a separate new page.
+7. ~~`Tutorials.md` landing page, then the six topic pages one at a time:
+   Camera and Optics → Assets and Transforms → Materials and Textures →
+   Lights and Skymaps → Human Eye → Scenes and Assets.~~ Done. Each topic
+   page links directly to `.m` tutorial source on GitHub (`blob/master`)
+   rather than published HTML — see the "No published HTML tutorials"
+   note under Decisions. All 41 linked files verified to exist with
+   `find`/`test -f`, not just cited from memory. Final tutorial mapping,
+   with `% SkipFile` tutorials (excluded from the automated smoke test,
+   but still linked as "manual run") called out explicitly — an earlier
+   pass of this table incorrectly implied everything below was routine:
+
+   | Topic | Intro-level | Routine, deeper | Manual run (`% SkipFile`) |
+   | --- | --- | --- | --- |
+   | Camera and Optics | `t_piIntro_camera.m`, `t_piIntro_lens.m` | `camera/t_camera.m`, `t_cameraPosition.m`, `t_cameraParameters.m`; `lens/t_lensBasics.m`, `t_lensDiffractionBasics.m`, `t_lensAutofocus.m`, `t_lensRayTracePSF.m` | `t_cameraMotion.m`, `t_filmResize.m`, `t_lensMTF.m` |
+   | Assets and Transforms | `assets/t_assets.m` | `t_assetsCopy.m`, `t_assetsMotion.m`, `t_assetsSubtree.m`, `t_assetsWorldTrans.m` | `t_assetsViewPoint.m`, `t_assetsWorldRot.m` |
+   | Materials and Textures | `t_piIntro_material.m`, `t_piIntro_texture.m` | `materials/t_materials.m`, `t_material_white.m` | `t_material_presets.m` |
+   | Lights and Skymaps | `t_piIntro_light.m`, `t_piIntro_illumination.m` | `lights/t_piLightSpectrum.m`, `t_arealight.m`, `t_arealightArray.m`, `t_arealightSize.m`, `t_arealightSpread.m`, `t_lightCube.m`, `skymap/t_skymapDaylight.m` | `t_lightGoniometric.m` |
+   | Human Eye (sceneEye) | **none — real gap** | `sceneEye/analysis/t_retinaSamplingTest.m` (advanced, not intro-suitable) | — |
+   | Scenes and Assets | `t_piIntro_chess.m` (scene download via `piRecipeDefault`) | `scene/t_piIntro_macbeth.m`, `t_piIntro_macbeth_zmap.m`, `t_piSceneInstances.m` | `t_piSceneRenderingParameters.m` |
+
+   `SDR-Scenes.md` merged into `Scenes-and-Assets.md` (redirect stub, same
+   pattern as `Remote-Rendering-(Stanford).md`).
+
+   Opening path for `Tutorials.md` (already documented, verified runnable,
+   in `docs/iset3d-introduction.md`): `t_piIntro_chess.m` →
+   `t_piIntro_camera.m` → `t_piIntro_illumination.m` →
+   `t_piIntro_material.m` → `t_piIntro_texture.m`.
+
+   The Human Eye page names its tutorial gap honestly rather than
+   force-fitting `t_retinaSamplingTest.m` or an `underDevelopment/` script
+   as an intro; it leans on the `iset3d-sceneEye` skill and
+   `docs/sceneEye-gpu.md` instead.
 8. `Legacy-Reference.md` — archive index page, built last since it just
    needs the final list of what didn't get merged.
 9. Final `_Sidebar.md` pass once the topic pages exist.
@@ -238,3 +283,156 @@ next few days:
   YouTube tutorial series for ISET3D — worth keeping in mind as a
   separate, larger initiative beyond this wiki cleanup, and a natural
   home for this video once that series exists.
+- **No published HTML tutorials exist yet in `ISET/iset3d`** (checked all
+  22 local branches and the GitHub Pages API — none). The new Tutorials
+  section (step 7) links straight to `.m` source on GitHub instead of
+  `htmlpreview.github.io`. Publishing the chosen tutorials with
+  `iePublish` and switching those links to htmlpreview is a real, useful
+  follow-up, but is explicitly deferred — it touches the `iset3d` repo and
+  costs real Docker render time per tutorial, out of scope for this wiki
+  pass.
+- **`.mlx` tutorials are unwanted (per the user, 2026-08-22).**
+  `tutorials/introduction/t_piIntro.mlx`, `tutorials/lens/t_lensFisheye.mlx`,
+  and `tutorials/lens/t_lensesView.mlx` should be converted to `.m` or
+  removed in the `iset3d` repo — GitHub doesn't render `.mlx` usefully as
+  source or via htmlpreview either, so they're also excluded as Tutorials
+  section link targets in the meantime. This is a `iset3d`-repo cleanup
+  task, not something this wiki plan executes.
+
+## Progress log
+
+Nothing below is committed yet; all changes are in the working tree.
+
+- **Home.md** (sequencing step 1): "Getting Started" pointer added,
+  `drivingScene.png` confirmed to resolve locally (`images/` folder
+  already present in this repo), history section trimmed to one short
+  paragraph.
+- **Getting-Started.md** (step 2): `git mv Installation.md
+  Getting-Started.md`, then rewritten per the outline in this plan —
+  what you need, five-minute local setup, first render (`chessset`),
+  where to go next, when to move to remote rendering, optional
+  toolboxes. Content checked against `docs/setting-up-iset3d.md` and
+  `docs/iset3d-introduction.md`; cited tutorial filenames verified to
+  exist under `tutorials/introduction/`.
+- **_Sidebar.md** (step 3): `Installation` entry replaced with
+  `Getting Started`.
+- **Local-rendering.md** (step 4): stub replaced with a conceptual page
+  (local vs. remote via `ISETDocker.remoteHost`, getting scenes via
+  `ieWebGet`/SDR, running the container, CPU vs. GPU platform notes),
+  linking out to `Getting-Started.md` for the walkthrough and to
+  `docs/setting-up-iset3d.md` for full detail, per the "wiki page = map,
+  doc = territory" rule in this plan.
+- **Incidental fix**: `Model.md` linked to `Local_rendering` and
+  `Remote_rendering` (underscores); the actual pages are
+  `Local-rendering` and `Remote-rendering` (hyphens). GitHub does not
+  treat underscores and hyphens as equivalent in wiki page names, so
+  these were real dead links — fixed both to hyphens.
+- **Tooling fix (not wiki content)**: `_Sidebar.md` was rendering on the
+  left in the local preview; real GitHub wiki renders it on the right.
+  Fixed in `.github/skills/iset3d-wiki-local-preview/build_preview.py`
+  (`flex-direction: row-reverse`).
+- **Remote-rendering.md** (step 5): rewritten and merged with
+  `Remote-Rendering-(Stanford).md` — prerequisites, the still-good
+  `ssh-keygen`/`ssh-copy-id` steps carried over from the old Stanford
+  page, `ISETDocker` remote preferences (`remoteHost`, `renderContext`,
+  `workDir`, `PBRTResources`), a short overview of the separate
+  database/shared-resource mechanism linking to
+  `iset3d-remote-resources-database` and `docs/rendering-database.md`
+  for depth, a troubleshooting section, and a closing "Using Your Own
+  Remote Host" section per the Decisions above. Dropped the retired
+  `dockerWrapper`/`getpref('docker')` API entirely.
+- **Remote-Rendering-(Stanford).md**: replaced with a one-line redirect
+  stub pointing at `Remote-rendering.md`, rather than deleted, so its
+  page history is preserved.
+- **_Sidebar.md**: removed the now-redundant `Remote Stanford` sub-entry.
+- Verified with the local preview build
+  (`.github/skills/iset3d-wiki-local-preview/build_preview.py`): no
+  unresolved links across any page after the above changes, including
+  the in-page `#using-your-own-remote-host` anchor link.
+
+- **Recipe-Workflow.md** (step 6): `git mv Model.md Recipe-Workflow.md`,
+  then rewritten — the recipe object, the create/edit/write/render loop,
+  where `piWrite` puts files, editing assets and materials (via
+  `piAssetSearch`, not literal names), scene-vs-`oi`, and render types.
+  Pulled the still-valid conceptual framing from the deprecated
+  `ISET3d-Workflow`/`ISET3d-editing`/`ISET3d-rendering` pages but rewrote
+  every code example against the current API and the
+  `iset3d-recipe-workflow` skill — none of the old `piRender`-without-
+  `piWRS`, `thisR.assets.print`, or literal `_O`-suffixed asset name
+  examples survived. Updated the two pages that linked to `Model`
+  (`Getting-Started.md`, `_Sidebar.md`).
+- Verified with the local preview build: no unresolved links.
+- **Bug fix (found by user review): broken GitHub source links.**
+  `Getting-Started.md`, `Recipe-Workflow.md`, `Local-rendering.md`, and
+  `Remote-rendering.md` linked to files in `ISET/iset3d` using
+  `blob/main`/`tree/main`. `ISET/iset3d`'s actual default branch is
+  `master` (confirmed with `git remote show origin` in the `../ISET3d`
+  checkout), so every one of those 12 links 404'd on real GitHub — the
+  local preview tool doesn't check external URLs, so this wasn't caught
+  by the build script. Fixed all 12 to `blob/master`/`tree/master`.
+  Root cause: the `github-wiki` skill itself said to use `blob/main`;
+  fixed the skill (see below) so this doesn't recur.
+- **github-wiki skill updated**
+  (`.github/skills/github-wiki/SKILL.md`): the "reference source and
+  assets correctly" guidance now says to confirm the actual default
+  branch rather than assume `main`, and adds the `.m`-vs-`.html` linking
+  rule below. Also fixed one other `main`-branch reference in the same
+  file's "Start with the authorities" section.
+- **htmlpreview guidance added** to the `github-wiki` skill: `.m` files
+  render fine as plain `blob/<default-branch>` links (GitHub
+  syntax-highlights them), but a published tutorial `.html` file does
+  not — GitHub's `blob` view shows HTML source as text. Use
+  `https://htmlpreview.github.io/?<blob-url>` for those, and only when
+  the `.html` file actually exists (none are currently committed in
+  `ISET/iset3d`; publishing is on-demand per the
+  `publishing-tutorials-examples` skill). Kept this guidance in the wiki
+  repo's skill folder, not ISET3D's, per the "wiki work belongs in
+  `iset3d.wiki`" instruction — the ISET3D `publishing-tutorials-examples`
+  skill already had its own compatible note and was left untouched.
+
+- **Step 7 (Tutorials section), planned via `/plan` and approved
+  2026-08-22.** User redirected the original "topic pages = conceptual
+  overview + links" approach to "topic pages = curated tutorial index,
+  grouped under a Tutorials section," after noting the tutorials are
+  "already saved as HTML files" — checked and found that's not currently
+  true (see below), which shaped the final approach. Full research and
+  decisions are also preserved in the plan file
+  `~/.claude/plans/stateless-forging-hammock.md`.
+  - Checked all 22 local branches of `iset3d` plus the GitHub Pages API:
+    **no tutorial has ever been published to HTML** in that repository.
+    `iePublish` writes HTML on demand next to the source `.m`; nothing has
+    been run and committed. Confirmed with the user: link to `.m` source
+    now (renders fine as syntax-highlighted code via the already-fixed
+    `blob/master` links), defer actual publishing to a separate follow-up.
+  - Built and verified (existence + `% SkipFile` status via `grep`, not
+    guessed) a full topic → tutorial mapping across `tutorials/camera`,
+    `tutorials/lens`, `tutorials/assets`, `tutorials/materials`,
+    `tutorials/lights`, `tutorials/skymap`, `tutorials/scene`, and
+    `tutorials/sceneEye` — see the step 7 table above for the final,
+    corrected version.
+  - Found a real content gap: **no introductory `sceneEye` tutorial
+    exists.** `Human-Eye-sceneEye.md` says so directly rather than
+    force-fitting the one advanced analysis script or an
+    `underDevelopment/` example into an "intro" slot.
+  - Found and excluded three `.mlx` tutorials (`t_piIntro.mlx`,
+    `t_lensFisheye.mlx`, `t_lensesView.mlx`) as link targets — binary
+    format, GitHub doesn't render them usefully as source or via
+    htmlpreview. Per the user, these are unwanted and should be converted
+    to `.m` or removed in `iset3d` — logged under Decisions as an
+    `iset3d`-repo cleanup task, out of scope here.
+- **Created:** `Tutorials.md` (new landing page: five-script opening path,
+  links to all six topic pages), `Camera-and-Optics.md`,
+  `Assets-and-Transforms.md`, `Materials-and-Textures.md`,
+  `Lights-and-Skymaps.md`, `Human-Eye-sceneEye.md`, `Scenes-and-Assets.md`
+  (also absorbs `SDR-Scenes.md`'s Pharr/Bitterli citations).
+- **Retired:** `SDR-Scenes.md` replaced with a one-line redirect stub
+  pointing at `Scenes-and-Assets.md`, same pattern as
+  `Remote-Rendering-(Stanford).md`.
+- **_Sidebar.md**: added a `Tutorials` entry nesting the six new topic
+  pages, matching the revised target IA.
+- Verified all 41 `https://github.com/ISET/iset3d/blob/master/...` links
+  across the seven new/changed pages resolve to real files on disk (batch
+  `test -f` check, not spot-checked). Rebuilt the local preview: 14 pages,
+  no unresolved internal links.
+
+Next: step 8, `Legacy-Reference.md` archive index page.

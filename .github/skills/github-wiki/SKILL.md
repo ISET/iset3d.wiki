@@ -22,7 +22,9 @@ consult the sibling `../ISET3d` checkout when it is available:
 Do not duplicate MATLAB, Docker, rendering, or implementation instructions in
 the wiki. If the code repository is unavailable, do not infer current behavior:
 identify the claim as needing verification or use an authoritative ISET3D
-source on the `main` branch.
+source on the default branch (currently `master` for `ISET/iset3d` — check
+with `git remote show origin` rather than assuming `main`, since that default
+can differ by repository and can change).
 
 ## Scope the update
 
@@ -56,7 +58,22 @@ source on the `main` branch.
 
 - Verify cited tutorial, example, public-function, and test-runner names in
   the current source tree.
-- Link a source file with `blob/main` and a source directory with `tree/main`.
+- Link a source file with `blob/<default-branch>` and a source directory with
+  `tree/<default-branch>`, where `<default-branch>` is `ISET/iset3d`'s actual
+  default branch (`master` as of this writing — confirm with
+  `git remote show origin` in the `../ISET3d` checkout rather than assuming
+  `main`). A link built against the wrong branch name renders as a GitHub 404,
+  which is easy to miss without clicking through — a wrong branch name has
+  broken links in this wiki before.
+- `.m` files render fine as plain `blob/<default-branch>` links — GitHub shows
+  them as syntax-highlighted source. Published tutorial **`.html`** files do
+  not: GitHub's `blob` view shows HTML source as text rather than rendering
+  it. Wrap those in the htmlpreview redirector instead:
+  `https://htmlpreview.github.io/?<blob-url-to-the-.html-file>`. Only link a
+  published `.html` file this way if it actually exists in the source tree —
+  see the `publishing-tutorials-examples` skill in ISET3D for how tutorials
+  get published, and do not assume a `.html` counterpart exists next to a
+  `.m` tutorial unless you've verified it.
 - Verify relative wiki links and image paths against files in this repository.
 - Use fenced `matlab` blocks for MATLAB examples when the language is known;
   do not guess a language merely to label a code block.

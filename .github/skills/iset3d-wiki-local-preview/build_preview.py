@@ -41,7 +41,8 @@ EXCLUDE = {"AGENTS.md", "CLAUDE.md", "GEMINI.md", "_Sidebar.md", "_Footer.md",
 CSS = """
 body { max-width: 900px; margin: 0 auto; padding: 1.5rem 2rem 4rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  color: #1f2328; line-height: 1.6; display: flex; gap: 2.5rem; align-items: flex-start; }
+  color: #1f2328; line-height: 1.6; display: flex; flex-direction: row-reverse;
+  gap: 2.5rem; align-items: flex-start; }
 nav { flex: 0 0 230px; position: sticky; top: 1.5rem; font-size: 0.9rem; }
 nav ul { list-style: none; padding-left: 0.9rem; margin: 0.2rem 0; }
 nav > ul { padding-left: 0; }

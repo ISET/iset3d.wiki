@@ -3,8 +3,8 @@
 This page gets a new user from a fresh checkout to a first render in a few
 minutes, then points to where to go next. It stays short on purpose — the
 canonical, current setup instructions live in
-[docs/setting-up-iset3d.md](https://github.com/ISET/iset3d/blob/main/docs/setting-up-iset3d.md)
-and [docs/iset3d-introduction.md](https://github.com/ISET/iset3d/blob/main/docs/iset3d-introduction.md)
+[docs/setting-up-iset3d.md](https://github.com/ISET/iset3d/blob/master/docs/setting-up-iset3d.md)
+and [docs/iset3d-introduction.md](https://github.com/ISET/iset3d/blob/master/docs/iset3d-introduction.md)
 in the ISET3D repository; this page summarizes and links to them rather than
 duplicating their detail.
 
@@ -68,7 +68,7 @@ preferences are well formed, without running a render. If it passes, you're
 ready to render.
 
 For GPU setup on Linux or WSL2, and other machine-specific detail, see the
-full [setting-up-iset3d.md](https://github.com/ISET/iset3d/blob/main/docs/setting-up-iset3d.md)
+full [setting-up-iset3d.md](https://github.com/ISET/iset3d/blob/master/docs/setting-up-iset3d.md)
 guide.
 
 ## Your First Render
@@ -101,15 +101,15 @@ image has been pulled.
 ## Where To Go Next
 
 Once the chess set renders, work through the first tutorial path in
-[iset3d-introduction.md](https://github.com/ISET/iset3d/blob/main/docs/iset3d-introduction.md):
+[iset3d-introduction.md](https://github.com/ISET/iset3d/blob/master/docs/iset3d-introduction.md):
 five short scripts under
-[tutorials/introduction/](https://github.com/ISET/iset3d/tree/main/tutorials/introduction)
+[tutorials/introduction/](https://github.com/ISET/iset3d/tree/master/tutorials/introduction)
 covering the recipe object, the camera, lighting, materials, and textures.
 From there, the same guide links out to the asset, material, light, camera,
 and lens tutorial folders as you need them.
 
-For the concepts behind the recipe, and the compute/data model in general,
-see [Compute/Data Model](Model).
+For the concepts behind the recipe — creating, editing, writing, and
+rendering it — see [Recipe Workflow](Recipe-Workflow).
 
 ## When You Outgrow Local Rendering
 
