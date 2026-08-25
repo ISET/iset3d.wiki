@@ -81,6 +81,11 @@ up:
   `oiGet`, `oiWindow`, `oiPlot`.
 
 `thisR.get('optics type')` tells you which you'll get back before you render.
+These two representations and their APIs are ISETCam functionality,
+documented in the ISETCam wiki's
+[Scene Radiance](https://github.com/ISET/isetcam/wiki/Scene-radiance) and
+[Optics and Optical Images](https://github.com/ISET/isetcam/wiki/Optics-and-Optical-Images)
+pages rather than duplicated here.
 
 ## Render Types
 
